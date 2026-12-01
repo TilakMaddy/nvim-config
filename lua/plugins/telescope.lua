@@ -30,7 +30,11 @@ return {
         {
             "<leader>sG",
             function()
-                require("telescope.builtin").live_grep { additional_args = { "--no-ignore", "--hidden" } }
+                require("telescope.builtin").live_grep {
+                    additional_args = { "--no-ignore", "--hidden", "--glob=!.git/" },
+                    -- bypass the global ignore list so node_modules/ and dist/ results show up
+                    file_ignore_patterns = {},
+                }
             end,
             desc = "[S]earch by Grep (include ignored/hidden)",
         },
